@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧数字服务平台 | 移动应用</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        modalBtn: '#E8F3FF'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .product-card-shadow {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            }
+            .modal-btn {
+                @apply bg-modalBtn text-primary px-6 py-3 rounded-xl text-lg font-medium hover:bg-primary hover:text-white transition-all duration-200;
+            }
+            .mask-bg {
+                background-color: rgba(0,0,0,0.5);
+            }
+            .chart-card {
+                @apply bg-white rounded-xl p-4 shadow-md w-full;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="container mx-auto px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-square-root-variable text-primary text-2xl"></i>
+            <span class="text-2xl font-bold text-primary">智慧移动平台</span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-gray-600 text-base">
+            <a href="#" class="text-primary font-medium">首页</a>
+            <a href="#">产品中心</a>
+            <a href="#">服务体系</a>
+            <a href="#">资讯动态</a>
+            <a href="#">在线留言</a>
+            <a href="#">关于我们</a>
+        </nav>
+        <div class="flex items-center gap-5">
+            <i class="fa-solid fa-moon text-gray-500 cursor-pointer"></i>
+            <span id="loginText" class="px-5 py-1.5 border border-primary text-primary rounded-full cursor-pointer">登录</span>
+        </div>
+    </header>
+
+    <!-- 产品中心主体区域 -->
+    <main class="container mx-auto px-6 py-10">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">产品中心</h2>
+            <p class="text-gray-500 text-lg">点击任意产品卡片查看完整功能介绍，登录后可使用细分生活服务</p>
+        </div>
+
+        <!-- 6个产品卡片网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 卡片1：移动端商城系统 -->
+            <div class="product-card bg-white p-7 rounded-2xl product-card-shadow cursor-pointer" data-modal="shopModal">
+                <div class="w-14 h-14 rounded-xl bg-modalBtn flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-cart-shopping text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">移动端商城系统</h3>
+                <p class="text-gray-500">全终端适配电商解决方案</p>
+            </div>
+            <!-- 卡片2：校园服务APP平台 -->
+            <div class="product-card bg-white p-7 rounded-2xl product-card-shadow cursor-pointer" data-modal="schoolModal">
+                <div class="w-14 h-14 rounded-xl bg-modalBtn flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-graduation-cap text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">校园服务APP平台</h3>
+                <p class="text-gray-500">一站式校园移动服务</p>
+            </div>
+            <!-- 卡片3：数据可视化后台 -->
+            <div class="product-card bg-white p-7 rounded-2xl product-card-shadow cursor-pointer" data-modal="dataModal">
+                <div class="w-14 h-14 rounded-xl bg-modalBtn flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-chart-line text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">数据可视化后台</h3>
+                <p class="text-gray-500">多端自适应数据看板</p>
+            </div>
+            <!-- 卡片4：即时通讯移动端 -->
+            <div class="product-card bg-white p-7 rounded-2xl product-card-shadow cursor-pointer" data-modal="chatModal">
+                <div class="w-14 h-14 rounded-xl bg-modalBtn flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-comments text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">即时通讯移动端</h3>
+                <p class="text-gray-500">轻量化聊天交互系统</p>
+            </div>
+            <!-- 卡片5：出行导航小程序 -->
+            <div class="product-card bg-white p-7 rounded-2xl product-card-shadow cursor-pointer" data-modal="mapModal">
+                <div class="w-14 h-14 rounded-xl bg-modalBtn flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">出行导航小程序</h3>
+                <p class="text-gray-500">定位与路线规划工具</p>
+            </div>
+            <!-- 卡片6：健康管理移动端 -->
+            <div class="product-card bg-white p-7 rounded-2xl product-card-shadow cursor-pointer" data-modal="healthModal">
+                <div class="w-14 h-14 rounded-xl bg-modalBtn flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-heart-pulse text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">健康管理移动端</h3>
+                <p class="text-gray-500">个人健康数据记录工具</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 登录提示弹窗（未登录点击卡片弹出） -->
+    <div id="loginTipModal" class="fixed inset-0 mask-bg hidden z-[1000] flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 text-center w-[360px]">
+            <p class="text-gray-700 text-lg mb-5">请先登录账号才能使用产品功能！</p>
+            <button id="confirmLoginTip" class="bg-primary text-white px-7 py-2.5 rounded-full text-lg">确定</button>
+        </div>
+    </div>
+
+    <!-- 1. 移动端商城系统弹窗 -->
+    <div id="shopModal" class="fixed inset-0 mask-bg hidden z-[999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[720px] p-8 relative">
+            <button class="close-modal absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6">移动端商城系统</h3>
+            <p class="text-gray-600 text-xl leading-relaxed mb-8">
+                适配安卓、iOS移动端的在线购物系统，覆盖生鲜、外卖、充值、二手闲置全日常消费场景，包含购物车、优惠券、订单管理、支付模拟、售后退款功能，弹性布局完美适配手机屏幕。
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-4">
+                <a href="https://maicai.meituan.com" target="_blank" class="modal-btn text-center">生鲜买菜下单</a>
+                <a href="https://h5.waimai.meituan.com" target="_blank" class="modal-btn text-center">周边外卖点餐</a>
+                <button onclick="alert('话费充值功能，可对接充值接口')" class="modal-btn">手机话费充值</button>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="alert('二手闲置发布页面')" class="modal-btn col-span-1">二手闲置发布</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 校园服务APP平台弹窗 -->
+    <div id="schoolModal" class="fixed inset-0 mask-bg hidden z-[999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[720px] p-8 relative">
+            <button class="close-modal absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6">校园服务APP平台</h3>
+            <p class="text-gray-600 text-xl leading-relaxed mb-8">
+                面向高校学生的综合服务平台，集成课表查询、成绩查看、校园通知、失物招领、校园跑腿、图书馆预约等功能，移动端优先设计，操作简洁轻量化。
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-4">
+                <a href="https://www.kmu.edu.cn/" target="_blank" class="modal-btn text-center">食堂预约点餐</a>
+                <a href="https://www.kmu.edu.cn/" target="_blank" class="modal-btn text-center">图书馆座位预约</a>
+                <button onclick="alert('失物招领发布板块')" class="modal-btn">失物招领发布</button>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="alert('校园跑腿下单页面')" class="modal-btn col-span-1">校园跑腿下单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 数据可视化后台【主弹窗，已修改按钮绑定新弹窗】 -->
+    <div id="dataModal" class="fixed inset-0 mask-bg hidden z-[999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[720px] p-8 relative">
+            <button class="close-modal absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6">数据可视化后台</h3>
+            <p class="text-gray-600 text-xl leading-relaxed mb-8">
+                移动端数据看板，图表自适应缩放，支持折线图、饼图、柱状图实时展示收支、作息、运动数据，管理员可在线筛选、导出报表，深色模式保护夜间浏览。
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-4">
+                <button onclick="openDataSubModal('billModal')" class="modal-btn text-center">日常收支记账</button>
+                <button onclick="openDataSubModal('sleepModal')" class="modal-btn text-center">睡眠作息记录</button>
+                <button onclick="openDataSubModal('sportModal')" class="modal-btn">每日运动打卡</button>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="openDataSubModal('reportModal')" class="modal-btn col-span-1">月度生活报表导出</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 新增：数据可视化4个子功能弹窗 ===== -->
+    <!-- 子弹窗1：日常收支记账 -->
+    <div id="billModal" class="fixed inset-0 mask-bg hidden z-[1001] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[800px] p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDataSubModal('billModal')" class="absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-wallet text-primary"></i>日常收支记账
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="chart-card">
+                    <h4 class="text-lg font-semibold mb-3">本月收支饼图</h4>
+                    <canvas id="billPieChart" height="220"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4 class="text-lg font-semibold mb-3">近7天支出趋势</h4>
+                    <canvas id="billLineChart" height="220"></canvas>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-3">
+                    <input type="text" placeholder="收支备注（餐饮/交通/购物）" class="border rounded-lg px-4 py-2 flex-1">
+                    <input type="number" placeholder="金额" class="border rounded-lg px-4 py-2 w-32">
+                    <select class="border rounded-lg px-3 py-2">
+                        <option>支出</option>
+                        <option>收入</option>
+                    </select>
+                    <button class="bg-primary text-white px-4 rounded-lg">添加记录</button>
+                </div>
+                <div class="border rounded-xl p-4">
+                    <h4 class="font-semibold mb-2">今日记账记录</h4>
+                    <div class="text-gray-600 flex justify-between py-2 border-b">
+                        <span>午餐餐饮</span>
+                        <span class="text-red-500">-22.5元</span>
+                    </div>
+                    <div class="text-gray-600 flex justify-between py-2 border-b">
+                        <span>工资到账</span>
+                        <span class="text-green-500">+3200元</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 子弹窗2：睡眠作息记录 -->
+    <div id="sleepModal" class="fixed inset-0 mask-bg hidden z-[1001] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[800px] p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDataSubModal('sleepModal')" class="absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-moon text-primary"></i>睡眠作息记录
+            </h3>
+            <div class="chart-card mb-6">
+                <h4 class="text-lg font-semibold mb-3">近7天睡眠时长折线图</h4>
+                <canvas id="sleepLineChart" height="240"></canvas>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="border rounded-xl p-5 text-center">
+                    <p class="text-gray-500">平均睡眠时长</p>
+                    <p class="text-3xl font-bold text-primary mt-2">6.8 小时</p>
+                </div>
+                <div class="border rounded-xl p-5 text-center">
+                    <p class="text-gray-500">深度睡眠占比</p>
+                    <p class="text-3xl font-bold text-primary mt-2">32%</p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <input type="time" class="border rounded-lg px-4 py-2 flex-1" placeholder="入睡时间">
+                <input type="time" class="border rounded-lg px-4 py-2 flex-1" placeholder="起床时间">
+                <button class="bg-primary text-white px-5 rounded-lg">记录今日睡眠</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 子弹窗3：每日运动打卡 -->
+    <div id="sportModal" class="fixed inset-0 mask-bg hidden z-[1001] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[800px] p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDataSubModal('sportModal')" class="absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-person-running text-primary"></i>每日运动打卡
+            </h3>
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div class="border rounded-xl p-4 text-center">
+                    <p class="text-gray-500">今日步数</p>
+                    <p class="text-2xl font-bold text-primary">7236</p>
+                </div>
+                <div class="border rounded-xl p-4 text-center">
+                    <p class="text-gray-500">消耗热量</p>
+                    <p class="text-2xl font-bold text-primary">342 kcal</p>
+                </div>
+                <div class="border rounded-xl p-4 text-center">
+                    <p class="text-gray-500">运动时长</p>
+                    <p class="text-2xl font-bold text-primary">48 min</p>
+                </div>
+            </div>
+            <div class="chart-card mb-6">
+                <h4 class="text-lg font-semibold mb-3">本周步数柱状图</h4>
+                <canvas id="sportBarChart" height="220"></canvas>
+            </div>
+            <div class="flex gap-3">
+                <select class="border rounded-lg px-4 py-2 flex-1">
+                    <option>慢跑</option>
+                    <option>骑行</option>
+                    <option>跳绳</option>
+                    <option>力量训练</option>
+                </select>
+                <input type="number" placeholder="运动时长(分钟)" class="border rounded-lg px-4 py-2 w-44">
+                <button class="bg-primary text-white px-4 rounded-lg">提交打卡</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 子弹窗4：月度生活报表导出 -->
+    <div id="reportModal" class="fixed inset-0 mask-bg hidden z-[1001] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[700px] p-8 relative">
+            <button onclick="closeDataSubModal('reportModal')" class="absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-file-export text-primary"></i>月度生活报表导出
+            </h3>
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-gray-700 mb-2">选择报表月份</label>
+                    <input type="month" class="border rounded-lg px-4 py-3 w-full text-lg">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">报表包含模块</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-2 border p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" checked> 收支财务数据
+                        </label>
+                        <label class="flex items-center gap-2 border p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" checked> 睡眠作息统计
+                        </label>
+                        <label class="flex items-center gap-2 border p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" checked> 运动打卡记录
+                        </label>
+                        <label class="flex items-center gap-2 border p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox"> 健康饮食记录
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">导出文件格式</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-2 border p-3 rounded-lg cursor-pointer">
+                            <input type="radio" name="fileType" checked> Excel表格
+                        </label>
+                        <label class="flex items-center gap-2 border p-3 rounded-lg cursor-pointer">
+                            <input type="radio" name="fileType"> PDF文档
+                        </label>
+                    </div>
+                </div>
+                <button class="w-full bg-primary text-white py-3 rounded-xl text-xl mt-4">
+                    <i class="fa-solid fa-download mr-2"></i> 生成并下载报表
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ====================================== -->
+
+    <!-- 4. 即时通讯移动端弹窗 -->
+    <div id="chatModal" class="fixed inset-0 mask-bg hidden z-[999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[720px] p-8 relative">
+            <button class="close-modal absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6">即时通讯移动端</h3>
+            <p class="text-gray-600 text-xl leading-relaxed mb-8">
+                仿微信聊天界面，支持文字、图片消息发送，好友列表、聊天会话分组，本地存储聊天记录，响应式布局完美适配各类手机尺寸，适合家庭、小区合租沟通。
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-4">
+                <button onclick="alert('创建聊天群组功能')" class="modal-btn text-center">创建聊天群组</button>
+                <button onclick="alert('邻里闲置交换发帖')" class="modal-btn text-center">邻里闲置交换发帖</button>
+                <button onclick="alert('线下活动邀约聊天')" class="modal-btn">线下活动邀约</button>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="alert('合租账单共享模块')" class="modal-btn col-span-1">合租账单共享</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 出行导航小程序弹窗 -->
+    <div id="mapModal" class="fixed inset-0 mask-bg hidden z-[999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[720px] p-8 relative">
+            <button class="close-modal absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6">出行导航小程序</h3>
+            <p class="text-gray-600 text-xl leading-relaxed mb-8">
+                地图定位、路线规划、周边商家查询、收藏地点，手势缩放地图，移动端触控优化，覆盖通勤、买菜、短途旅游、就医全出行场景。
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-4">
+                <a href="https://amap.com" target="_blank" class="modal-btn text-center">通勤路线规划</a>
+                <a href="https://amap.com" target="_blank" class="modal-btn text-center">网约车一键呼叫</a>
+                <a href="https://amap.com" target="_blank" class="modal-btn">周边生活点查询</a>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="alert('亲友位置共享')" class="modal-btn col-span-1">亲友位置共享</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. 健康管理移动端弹窗 -->
+    <div id="healthModal" class="fixed inset-0 mask-bg hidden z-[999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-[720px] p-8 relative">
+            <button class="close-modal absolute top-6 right-6 text-3xl text-gray-800">&times;</button>
+            <h3 class="text-3xl font-bold mb-6">健康管理移动端</h3>
+            <p class="text-gray-600 text-xl leading-relaxed mb-8">
+                运动步数记录、睡眠监测、饮食打卡、健康报表生成，日历记录每日数据，轻量化无复杂加载，适合老年群体简易操作，配套社区挂号、服药提醒功能。
+            </p>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <button onclick="alert('三餐饮食打卡记录')" class="modal-btn text-center">三餐饮食打卡</button>
+                <button onclick="alert('慢病服药提醒设置')" class="modal-btn text-center">慢病服药提醒设置</button>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="alert('社区医院线上挂号')" class="modal-btn">社区医院线上挂号</button>
+                <button onclick="alert('体检档案录入表单')" class="modal-btn">体检档案录入</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局登录状态，登录后改为 true
+        let isLogin = false;
+        const loginText = document.getElementById('loginText');
+        const loginTipModal = document.getElementById('loginTipModal');
+        const confirmLoginTip = document.getElementById('confirmLoginTip');
+
+        // 切换登录状态
+        loginText.addEventListener('click', () => {
+            isLogin = true;
+            loginText.textContent = '欢迎 test123';
+        })
+        confirmLoginTip.addEventListener('click', () => {
+            loginTipModal.classList.add('hidden');
+        })
+
+        // 所有产品卡片点击事件
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const modalId = card.getAttribute('data-modal');
+                // 未登录弹出登录提示
+                if (!isLogin) {
+                    loginTipModal.classList.remove('hidden');
+                    return;
+                }
+                // 登录后打开对应产品弹窗
+                document.getElementById(modalId).classList.remove('hidden');
+            })
+        })
+
+        // 关闭所有弹窗按钮（一级弹窗）
+        const closeBtns = document.querySelectorAll('.close-modal');
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.closest('.fixed').classList.add('hidden');
+            })
+        })
+
+        // 点击遮罩关闭一级弹窗
+        const allMask = document.querySelectorAll('.mask-bg');
+        allMask.forEach(mask => {
+            mask.addEventListener('click', (e) => {
+                if (e.target === mask && mask.style.zIndex != 1001) {
+                    mask.classList.add('hidden');
+                }
+            })
+        })
+
+        // ========== 数据可视化子弹窗控制函数 ==========
+        function openDataSubModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            // 渲染对应图表
+            renderCharts(id);
+        }
+        function closeDataSubModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        // 点击子弹窗遮罩关闭
+        document.querySelectorAll('#billModal,#sleepModal,#sportModal,#reportModal').forEach(subMask => {
+            subMask.addEventListener('click', e=>{
+                if(e.target === subMask) subMask.classList.add('hidden');
+            })
+        })
+
+        // 图表渲染
+        function renderCharts(modalId) {
+            if(modalId === 'billModal'){
+                // 收支饼图
+                new Chart(document.getElementById('billPieChart'),{
+                    type:'pie',
+                    data:{
+                        labels:['餐饮','交通','购物','工资收入'],
+                        datasets:[{data:[32,15,28,25],backgroundColor:['#165DFF','#36CFC9','#FF7D00','#00B42A']}]
+                    }
+                })
+                // 支出折线
+                new Chart(document.getElementById('billLineChart'),{
+                    type:'line',
+                    data:{
+                        labels:['周一','周二','周三','周四','周五','周六','周日'],
+                        datasets:[{label:'每日支出',data:[35,48,22,65,42,88,31],borderColor:'#165DFF',fill:true}]
+                    }
+                })
+            }
+            if(modalId === 'sleepModal'){
+                new Chart(document.getElementById('sleepLineChart'),{
+                    type:'line',
+                    data:{
+                        labels:['周一','周二','周三','周四','周五','周六','周日'],
+                        datasets:[{label:'睡眠时长(h)',data:[6.2,7.1,6.5,5.8,7.5,8.2,6.6],borderColor:'#722ED1'}]
+                    }
+                })
+            }
+            if(modalId === 'sportModal'){
+                new Chart(document.getElementById('sportBarChart'),{
+                    type:'bar',
+                    data:{
+                        labels:['周一','周二','周三','周四','周五','周六','周日'],
+                        datasets:[{label:'当日步数',data:[5200,6800,7300,4100,7200,9500,6600],backgroundColor:'#00B42A'}]
+                    }
+                })
+            }
+        }
+    </script>
+</body>
+</html>
